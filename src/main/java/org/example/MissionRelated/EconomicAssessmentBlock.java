@@ -6,27 +6,27 @@ public class EconomicAssessmentBlock extends Block{
     private Integer recoveryEstimateDays;
     private Boolean insuranceCovered;
 
-    public int getCommercialDamage() {
+    public Integer getCommercialDamage() {
         return commercialDamage;
     }
 
-    public void setCommercialDamage(int commercialDamage) {
+    public void setCommercialDamage(Integer commercialDamage) {
         this.commercialDamage = commercialDamage;
     }
 
-    public int getTransportDamage() {
+    public Integer getTransportDamage() {
         return transportDamage;
     }
 
-    public void setTransportDamage(int transportDamage) {
+    public void setTransportDamage(Integer transportDamage) {
         this.transportDamage = transportDamage;
     }
 
-    public int getRecoveryEstimateDays() {
+    public Integer getRecoveryEstimateDays() {
         return recoveryEstimateDays;
     }
 
-    public void setRecoveryEstimateDays(int recoveryEstimateDays) {
+    public void setRecoveryEstimateDays(Integer recoveryEstimateDays) {
         this.recoveryEstimateDays = recoveryEstimateDays;
     }
 

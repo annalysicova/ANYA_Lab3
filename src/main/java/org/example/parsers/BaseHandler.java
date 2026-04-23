@@ -16,13 +16,19 @@ public class BaseHandler implements Parser {
 
     @Override
     public Mission parse(File file) throws IOException {
+
+        if (!file.exists()) {System.err.println("Файла не существует"); System.exit(300);}
+
         if (next != null)
         {
             return next.parse(file);
         }
+
         else
         {
             System.err.println("Для данного файла нет подходящего парсера");
+            System.exit(200);
+            return null;
         }
     }
 }

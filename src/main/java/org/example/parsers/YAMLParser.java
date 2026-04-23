@@ -1,12 +1,12 @@
 package org.example.parsers;
 
-import org.example.Mission;
+import org.example.MissionRelated.Mission;
 import tools.jackson.dataformat.yaml.YAMLMapper;
 
 import java.io.File;
 import java.io.IOException;
 
-public class YAMLParser extends BaseHandler{
+class YAMLParser extends BaseHandler{
     @Override
     public Mission parse(File file) throws IOException {
         try {
@@ -15,5 +15,15 @@ public class YAMLParser extends BaseHandler{
         } catch (Exception e) {
             return super.parse(file);
         }
+    }
+
+    static YAMLParser t;
+
+    static YAMLParser getInstance() {
+        if (t == null)
+        {
+            t = new YAMLParser();
+        }
+        return t;
     }
 }

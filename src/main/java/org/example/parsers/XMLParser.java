@@ -1,12 +1,12 @@
 package org.example.parsers;
 
-import org.example.Mission;
+import org.example.MissionRelated.Mission;
 import tools.jackson.dataformat.xml.XmlMapper;
 
 import java.io.File;
 import java.io.IOException;
 
-public class XMLParser extends BaseHandler {
+class XMLParser extends BaseHandler {
 
     @Override
     public Mission parse(File file) throws IOException {
@@ -17,5 +17,15 @@ public class XMLParser extends BaseHandler {
         catch (Exception e)
 
         {return super.parse(file);}
+    }
+
+    static XMLParser t;
+
+    static XMLParser getInstance() {
+        if (t == null)
+        {
+            t = new XMLParser();
+        }
+        return t;
     }
 }

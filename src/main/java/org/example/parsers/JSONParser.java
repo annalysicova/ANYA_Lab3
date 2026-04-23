@@ -1,12 +1,12 @@
 package org.example.parsers;
 
-import org.example.Mission;
+import org.example.MissionRelated.Mission;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
 
-public class JSONParser extends BaseHandler {
+class JSONParser extends BaseHandler {
     @Override
     public Mission parse(File file) throws IOException {
         try {
@@ -17,5 +17,14 @@ public class JSONParser extends BaseHandler {
         {
            return super.parse(file);
         }
+    }
+
+    static JSONParser t;
+    static JSONParser getInstance() {
+        if (t == null)
+        {
+            t = new JSONParser();
+        }
+        return t;
     }
 }

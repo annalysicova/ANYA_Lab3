@@ -1,12 +1,24 @@
 package org.example.parsers;
 
-import com.sun.source.tree.TryTree;
-import org.example.*;
+import org.example.MissionRelated.Curse;
+import org.example.MissionRelated.Mission;
+import org.example.MissionRelated.Sorcerer;
+import org.example.MissionRelated.Technique;
 
 import java.io.*;
 import java.util.ArrayList;
 
-public class TXTParser extends BaseHandler {
+class TXTParser extends BaseHandler {
+
+    static TXTParser t;
+
+    static TXTParser getInstance() {
+        if (t == null)
+        {
+            t = new TXTParser();
+        }
+        return t;
+    }
 
     @Override
     public Mission parse (File file) throws IOException {

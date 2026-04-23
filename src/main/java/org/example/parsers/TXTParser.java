@@ -1,11 +1,25 @@
-package org.example;
+package org.example.parsers;
+
+import com.sun.source.tree.TryTree;
+import org.example.*;
 
 import java.io.*;
 import java.util.ArrayList;
 
-public class TXTParser implements Parser{
+public class TXTParser extends BaseHandler {
+
     @Override
-    public Mission parse(File file) throws IOException {
+    public Mission parse (File file) throws IOException {
+        try {
+            return this.ActualParse(file);
+        }
+        catch (Exception e)
+        {
+            return super.parse(file);
+        }
+    }
+
+    private Mission ActualParse(File file) throws IOException {
 
         Mission myMission = new Mission();
         Curse myCurse = new Curse();

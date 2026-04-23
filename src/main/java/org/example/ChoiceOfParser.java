@@ -1,5 +1,8 @@
 package org.example;
 
+import org.example.parsers.JSONParser;
+import org.example.parsers.TXTParser;
+import org.example.parsers.XMLParser;
 import tools.jackson.core.exc.JacksonIOException;
 
 import java.io.File;

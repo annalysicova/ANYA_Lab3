@@ -1,4 +1,4 @@
-package org.example;
+package org.example.MissionRelated;
 
 import java.util.List;
 
@@ -24,8 +24,31 @@ public class Mission{
     int damageCost;
     Curse curse;
 
+    private EconomicAssessmentBlock economicAssessment;
+    private EnemyActivityBlock enemyActivity;
+
+    public String getComment() {
+        return comment;
+    }
+
+    public EnemyActivityBlock getEnemyActivity() {
+        return enemyActivity;
+    }
+
+    public void setEnemyActivity(EnemyActivityBlock enemyActivity) {
+        this.enemyActivity = enemyActivity;
+    }
+
     List<Sorcerer> sorcerers;
     List<Technique> techniques;
+
+    public EconomicAssessmentBlock getEconomicAssessment() {
+        return economicAssessment;
+    }
+
+    public void setEconomicAssessment(EconomicAssessmentBlock economicAssessment) {
+        this.economicAssessment = economicAssessment;
+    }
 
     public List<Sorcerer> getSorcerers() {
         return sorcerers;
@@ -101,6 +124,10 @@ public class Mission{
         for (Technique t : techniques) { result += "  - " + t + "\n"; }
 
         result += comment.isEmpty() ? "" : "\nComment:\n  " + comment + "\n";
+
+        result += getEconomicAssessment();
+        result += getEnemyActivity();
+
         return result;
     }
 }

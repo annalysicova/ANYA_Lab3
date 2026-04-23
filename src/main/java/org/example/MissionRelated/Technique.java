@@ -1,4 +1,4 @@
-package org.example;
+package org.example.MissionRelated;
 
 public class Technique {
     String name;

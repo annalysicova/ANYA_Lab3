@@ -1,6 +1,6 @@
 package org.example.MissionRelated;
 
-public class OtherBlock extends Block{
+public class OtherExtras extends Extras {
     private String operationTags;
     private String supportUnits;
     private String recommendations;

@@ -1,4 +1,4 @@
 package org.example.MissionRelated;
 
-public abstract class Block {
+public abstract class Extras {
 }

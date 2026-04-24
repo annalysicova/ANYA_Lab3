@@ -9,14 +9,15 @@ public class ChoiceOfParser {
     XMLParser xmlParser = XMLParser.getInstance();
     TXTParser txtParser = TXTParser.getInstance();
     NEWTXTParser newtxtParser = NEWTXTParser.getInstance();
+    NoFormatParser noFormatParser = NoFormatParser.getInstance();
     YAMLParser yamlParser = YAMLParser.getInstance();
-
 
     public Mission parse(File file) {
         jsonParser.setNext(xmlParser);
         xmlParser.setNext(txtParser);
         txtParser.setNext(newtxtParser);
-        newtxtParser.setNext(yamlParser);
+        newtxtParser.setNext(noFormatParser);
+        noFormatParser.setNext(yamlParser);
 
         try {
             return jsonParser.parse(file);

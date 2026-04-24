@@ -1,6 +1,6 @@
 package org.example.MissionRelated;
 
-public class WeatherBlock extends Block{
+public class WeatherExtras extends Extras {
 
     private String weather;
     private String timeOfDay;

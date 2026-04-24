@@ -1,7 +1,7 @@
 package org.example.output;
 
 import org.example.MissionRelated.Mission;
-import org.example.MissionRelated.OperationTimelineBlock;
+import org.example.MissionRelated.OperationTimelineExtras;
 import org.example.MissionRelated.Sorcerer;
 import org.example.MissionRelated.Technique;
 
@@ -48,7 +48,7 @@ public class FullOutput implements Printer {
         }
 
         if (mission.getOperationTimeline() != null) {
-            for (OperationTimelineBlock otb : mission.getOperationTimeline()) {
+            for (OperationTimelineExtras otb : mission.getOperationTimeline()) {
                 sb.append(otb);
             }
         }

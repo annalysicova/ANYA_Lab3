@@ -11,12 +11,12 @@ public class Mission{
     int damageCost;
     Curse curse;
 
-    private EconomicAssessmentBlock economicAssessment;
-    private EnemyActivityBlock enemyActivity;
-    private CivBlock civilianImpact;
-    private List<OperationTimelineBlock> operationTimeline;
-    private WeatherBlock environmentConditions;
-    private OtherBlock other;
+    private EconomicAssessmentExtras economicAssessment;
+    private EnemyActivityExtras enemyActivity;
+    private CivExtras civilianImpact;
+    private List<OperationTimelineExtras> operationTimeline;
+    private WeatherExtras environmentConditions;
+    private OtherExtras other;
 
     List<Sorcerer> sorcerers;
     List<Technique> techniques;
@@ -77,51 +77,51 @@ public class Mission{
         this.curse = curse;
     }
 
-    public EconomicAssessmentBlock getEconomicAssessment() {
+    public EconomicAssessmentExtras getEconomicAssessment() {
         return economicAssessment;
     }
 
-    public void setEconomicAssessment(EconomicAssessmentBlock economicAssessment) {
+    public void setEconomicAssessment(EconomicAssessmentExtras economicAssessment) {
         this.economicAssessment = economicAssessment;
     }
 
-    public EnemyActivityBlock getEnemyActivity() {
+    public EnemyActivityExtras getEnemyActivity() {
         return enemyActivity;
     }
 
-    public void setEnemyActivity(EnemyActivityBlock enemyActivity) {
+    public void setEnemyActivity(EnemyActivityExtras enemyActivity) {
         this.enemyActivity = enemyActivity;
     }
 
-    public CivBlock getCivilianImpact() {
+    public CivExtras getCivilianImpact() {
         return civilianImpact;
     }
 
-    public void setCivilianImpact(CivBlock civilianImpact) {
+    public void setCivilianImpact(CivExtras civilianImpact) {
         this.civilianImpact = civilianImpact;
     }
 
-    public List<OperationTimelineBlock> getOperationTimeline() {
+    public List<OperationTimelineExtras> getOperationTimeline() {
         return operationTimeline;
     }
 
-    public void setOperationTimeline(List<OperationTimelineBlock> operationTimeline) {
+    public void setOperationTimeline(List<OperationTimelineExtras> operationTimeline) {
         this.operationTimeline = operationTimeline;
     }
 
-    public WeatherBlock getEnvironmentConditions() {
+    public WeatherExtras getEnvironmentConditions() {
         return environmentConditions;
     }
 
-    public void setEnvironmentConditions(WeatherBlock environmentConditions) {
+    public void setEnvironmentConditions(WeatherExtras environmentConditions) {
         this.environmentConditions = environmentConditions;
     }
 
-    public OtherBlock getOther() {
+    public OtherExtras getOther() {
         return other;
     }
 
-    public void setOther(OtherBlock other) {
+    public void setOther(OtherExtras other) {
         this.other = other;
     }
 

@@ -1,6 +1,6 @@
 package org.example.MissionRelated;
 
-public class CivBlock extends Block {
+public class CivExtras extends Extras {
     private Integer injured;
     private Integer missing;
     private Integer evacuate;

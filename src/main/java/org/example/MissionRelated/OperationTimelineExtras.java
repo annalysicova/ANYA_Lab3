@@ -2,7 +2,7 @@ package org.example.MissionRelated;
 
 import java.sql.Timestamp;
 
-public class OperationTimelineBlock extends Block{
+public class OperationTimelineExtras extends Extras {
     private Timestamp timestamp;
     private String type;
     private String description;

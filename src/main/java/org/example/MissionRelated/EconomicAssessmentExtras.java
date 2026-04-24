@@ -1,6 +1,6 @@
 package org.example.MissionRelated;
 
-public class EconomicAssessmentBlock extends Block{
+public class EconomicAssessmentExtras extends Extras {
     private Integer commercialDamage;
     private Integer transportDamage;
     private Integer recoveryEstimateDays;

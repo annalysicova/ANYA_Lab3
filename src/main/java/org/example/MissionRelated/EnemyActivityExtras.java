@@ -2,7 +2,7 @@ package org.example.MissionRelated;
 
 import java.util.List;
 
-public class EnemyActivityBlock extends Block{
+public class EnemyActivityExtras extends Extras {
     private String behaviorType;
     private String targetPriority;
     private List<String> attackPatterns;

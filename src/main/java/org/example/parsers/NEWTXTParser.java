@@ -42,7 +42,7 @@ public class NEWTXTParser extends BaseHandler{
 
         Sorcerer currentSorcerer = null;
         Technique currentTechnique = null;
-        OperationTimelineBlock currentTimeline = null;
+        OperationTimelineExtras currentTimeline = null;
 
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
@@ -62,7 +62,7 @@ public class NEWTXTParser extends BaseHandler{
                         currentTechnique = new Technique();
                         mission.getTechniques().add(currentTechnique);
                     } else if (section.equals("TIMELINE") || section.equals("OPERATION_TIMELINE")) {
-                        currentTimeline = new OperationTimelineBlock();
+                        currentTimeline = new OperationTimelineExtras();
                         mission.getOperationTimeline().add(currentTimeline);
                     }
                     continue;
@@ -90,22 +90,22 @@ public class NEWTXTParser extends BaseHandler{
                         break;
                     case "ENVIRONMENT":
                     case "WEATHER":
-                        if (mission.getEnvironmentConditions() == null) mission.setEnvironmentConditions(new WeatherBlock());
+                        if (mission.getEnvironmentConditions() == null) mission.setEnvironmentConditions(new WeatherExtras());
                         parseWeather(key, val, mission.getEnvironmentConditions());
                         break;
                     case "CIV":
                     case "CIVILIAN_IMPACT":
-                        if (mission.getCivilianImpact() == null) mission.setCivilianImpact(new CivBlock());
+                        if (mission.getCivilianImpact() == null) mission.setCivilianImpact(new CivExtras());
                         parseCiv(key, val, mission.getCivilianImpact());
                         break;
                     case "ECONOMIC":
                     case "ECONOMIC_ASSESSMENT":
-                        if (mission.getEconomicAssessment() == null) mission.setEconomicAssessment(new EconomicAssessmentBlock());
+                        if (mission.getEconomicAssessment() == null) mission.setEconomicAssessment(new EconomicAssessmentExtras());
                         parseEconomic(key, val, mission.getEconomicAssessment());
                         break;
                     case "ENEMY":
                     case "ENEMY_ACTIVITY":
-                        if (mission.getEnemyActivity() == null) mission.setEnemyActivity(new EnemyActivityBlock());
+                        if (mission.getEnemyActivity() == null) mission.setEnemyActivity(new EnemyActivityExtras());
                         parseEnemy(key, val, mission.getEnemyActivity());
                         break;
                     case "TIMELINE":
@@ -113,7 +113,7 @@ public class NEWTXTParser extends BaseHandler{
                         if (currentTimeline != null) parseTimeline(key, val, currentTimeline);
                         break;
                     case "OTHER":
-                        if (mission.getOther() == null) mission.setOther(new OtherBlock());
+                        if (mission.getOther() == null) mission.setOther(new OtherExtras());
                         parseOther(key, val, mission.getOther());
                         break;
                     default:
@@ -163,7 +163,7 @@ public class NEWTXTParser extends BaseHandler{
         }
     }
 
-    private static void parseWeather(String k, String v, WeatherBlock w) {
+    private static void parseWeather(String k, String v, WeatherExtras w) {
         switch (k) {
             case "WEATHER": w.setWeather(v); break;
             case "TIMEOFDAY": w.setTimeOfDay(v); break;
@@ -172,7 +172,7 @@ public class NEWTXTParser extends BaseHandler{
         }
     }
 
-    private static void parseCiv(String k, String v, CivBlock c) {
+    private static void parseCiv(String k, String v, CivExtras c) {
         switch (k) {
             case "INJURED": c.setInjured(safeInt(v)); break;
             case "MISSING": c.setMissing(safeInt(v)); break;
@@ -181,7 +181,7 @@ public class NEWTXTParser extends BaseHandler{
         }
     }
 
-    private static void parseEconomic(String k, String v, EconomicAssessmentBlock e) {
+    private static void parseEconomic(String k, String v, EconomicAssessmentExtras e) {
         switch (k) {
             case "COMMERCIALDAMAGE": e.setCommercialDamage(safeInt(v)); break;
             case "TRANSPORTDAMAGE": e.setTransportDamage(safeInt(v)); break;
@@ -190,7 +190,7 @@ public class NEWTXTParser extends BaseHandler{
         }
     }
 
-    private static void parseEnemy(String k, String v, EnemyActivityBlock e) {
+    private static void parseEnemy(String k, String v, EnemyActivityExtras e) {
         switch (k) {
             case "BEHAVIORTYPE": e.setBehaviorType(v); break;
             case "TARGETPRIORITY": e.setTargetPriority(v); break;
@@ -201,7 +201,7 @@ public class NEWTXTParser extends BaseHandler{
         }
     }
 
-    private static void parseTimeline(String k, String v, OperationTimelineBlock t) {
+    private static void parseTimeline(String k, String v, OperationTimelineExtras t) {
         switch (k) {
             case "TIMESTAMP": t.setTimestamp(safeTimestamp(v)); break;
             case "TYPE": t.setType(v); break;
@@ -209,7 +209,7 @@ public class NEWTXTParser extends BaseHandler{
         }
     }
 
-    private static void parseOther(String k, String v, OtherBlock o) {
+    private static void parseOther(String k, String v, OtherExtras o) {
         switch (k) {
             case "OPERATIONTAGS": o.setOperationTags(v); break;
             case "SUPPORTUNITS": o.setSupportUnits(v); break;
@@ -235,19 +235,19 @@ public class NEWTXTParser extends BaseHandler{
         return new ArrayList<>(Arrays.asList(v.split("\\s*,\\s*")));
     }
 
-    private static WeatherBlock.VISenum parseVisEnum(String v) {
-        try { return WeatherBlock.VISenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
+    private static WeatherExtras.VISenum parseVisEnum(String v) {
+        try { return WeatherExtras.VISenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
     }
 
-    private static CivBlock.EXPenum parseExpEnum(String v) {
-        try { return CivBlock.EXPenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
+    private static CivExtras.EXPenum parseExpEnum(String v) {
+        try { return CivExtras.EXPenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
     }
 
-    private static EnemyActivityBlock.MOBenum parseMobEnum(String v) {
-        try { return EnemyActivityBlock.MOBenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
+    private static EnemyActivityExtras.MOBenum parseMobEnum(String v) {
+        try { return EnemyActivityExtras.MOBenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
     }
 
-    private static EnemyActivityBlock.ESCenum parseEscEnum(String v) {
-        try { return EnemyActivityBlock.ESCenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
+    private static EnemyActivityExtras.ESCenum parseEscEnum(String v) {
+        try { return EnemyActivityExtras.ESCenum.valueOf(v.trim().toUpperCase()); } catch (Exception e) { return null; }
     }
 }

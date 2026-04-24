@@ -17,13 +17,13 @@ class YAMLParser extends BaseHandler{
         }
     }
 
-    static YAMLParser t;
+    static YAMLParser instance;
 
     static YAMLParser getInstance() {
-        if (t == null)
+        if (instance == null)
         {
-            t = new YAMLParser();
+            instance = new YAMLParser();
         }
-        return t;
+        return instance;
     }
 }

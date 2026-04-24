@@ -10,14 +10,14 @@ import java.util.ArrayList;
 
 class TXTParser extends BaseHandler {
 
-    static TXTParser t;
+    static TXTParser instance;
 
     static TXTParser getInstance() {
-        if (t == null)
+        if (instance == null)
         {
-            t = new TXTParser();
+            instance = new TXTParser();
         }
-        return t;
+        return instance;
     }
 
     @Override

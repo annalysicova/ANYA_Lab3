@@ -1,10 +1,12 @@
 package org.example;
 
+import org.example.output.FullOutput;
+import org.example.output.PrimaryOutput;
 import org.example.parsers.ChoiceOfParser;
 
 public class Main {
     public static void main(String[] args)
     {
-        Output.Output(new ChoiceOfParser().parse(Input.input()));
+        new FullOutput().print(new ChoiceOfParser().parse(Input.input()));
     }
 }

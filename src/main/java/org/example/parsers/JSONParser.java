@@ -19,12 +19,12 @@ class JSONParser extends BaseHandler {
         }
     }
 
-    static JSONParser t;
+    static JSONParser instance;
     static JSONParser getInstance() {
-        if (t == null)
+        if (instance == null)
         {
-            t = new JSONParser();
+            instance = new JSONParser();
         }
-        return t;
+        return instance;
     }
 }

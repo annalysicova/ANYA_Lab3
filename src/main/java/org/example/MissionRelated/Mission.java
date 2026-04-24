@@ -21,7 +21,6 @@ public class Mission{
     List<Sorcerer> sorcerers;
     List<Technique> techniques;
 
-    // Getters and Setters for basic fields
     public String getMissionId() {
         return missionId;
     }
@@ -78,7 +77,6 @@ public class Mission{
         this.curse = curse;
     }
 
-    // Getters and Setters for Block fields
     public EconomicAssessmentBlock getEconomicAssessment() {
         return economicAssessment;
     }
@@ -142,30 +140,5 @@ public class Mission{
 
     public void setTechniques(List<Technique> techniques) {
         this.techniques = techniques;
-    }
-
-    @Override
-    public String toString() {
-        String result =
-                "\n=== Mission Report ===\n" +
-                        "ID: " + missionId + "\n" +
-                        "Date: " + date + "\n" +
-                        "Location: " + location + "\n" +
-                        "Outcome: " + outcome + "\n" +
-                        "Damage Cost: " + damageCost + "\n\n" +
-                        "Curse:\n  " + curse + "\n\n" +
-                        "Sorcerers:\n";
-
-        for (Sorcerer s : sorcerers) { result += "  - " + s + "\n"; }
-
-        result += "\nTechniques:\n";
-        for (Technique t : techniques) { result += "  - " + t + "\n"; }
-
-        result += comment.isEmpty() ? "" : "\nComment:\n  " + comment + "\n";
-
-        result += getEconomicAssessment();
-        result += getEnemyActivity();
-
-        return result;
     }
 }

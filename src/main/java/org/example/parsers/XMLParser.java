@@ -19,13 +19,13 @@ class XMLParser extends BaseHandler {
         {return super.parse(file);}
     }
 
-    static XMLParser t;
+    static XMLParser instance;
 
     static XMLParser getInstance() {
-        if (t == null)
+        if (instance == null)
         {
-            t = new XMLParser();
+            instance = new XMLParser();
         }
-        return t;
+        return instance;
     }
 }

@@ -8,7 +8,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class NEWTXTParser extends BaseHandler{
@@ -231,8 +230,23 @@ public class NEWTXTParser extends BaseHandler{
     }
 
     private static List<String> splitToList(String v) {
-        if (v == null || v.trim().isEmpty()) return new ArrayList<>();
-        return new ArrayList<>(Arrays.asList(v.split("\\s*,\\s*")));
+        List<String> result = new ArrayList<>();
+        if (v == null) return result;
+
+        int start = 0;
+        int commaPos;
+        while ((commaPos = v.indexOf(',', start)) != -1) {
+            String token = v.substring(start, commaPos).trim();
+            if (!token.isEmpty()) {
+                result.add(token);
+            }
+            start = commaPos + 1;
+        }
+        String lastToken = v.substring(start).trim();
+        if (!lastToken.isEmpty()) {
+            result.add(lastToken);
+        }
+        return result;
     }
 
     private static WeatherExtras.VISenum parseVisEnum(String v) {
